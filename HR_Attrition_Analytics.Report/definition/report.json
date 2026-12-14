@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU06",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "HR_Analytics_Theme.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "HR_Analytics_Theme.json",
+          "path": "HR_Analytics_Theme.json",
+          "type": "BaseTheme"
+        },
+        {
+          "name": "icon_attrition.png",
+          "path": "icon_attrition.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_cost.png",
+          "path": "icon_cost.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_hr_logo.png",
+          "path": "icon_hr_logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_payroll.png",
+          "path": "icon_payroll.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_retention.png",
+          "path": "icon_retention.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_users.png",
+          "path": "icon_users.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU06",
+          "path": "BaseThemes/CY24SU06.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "linguisticSchemaSyncVersion": 2
+}

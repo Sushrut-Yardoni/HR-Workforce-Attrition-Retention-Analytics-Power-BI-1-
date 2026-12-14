@@ -1,0 +1,31 @@
+table Dim_JobRole
+	lineageTag: c8b49509-5240-4d7b-9e60-7ee73cc8d34f
+
+	column JobRoleKey
+		dataType: int64
+		lineageTag: 48cb2401-4dcc-4f6e-9ee9-3a6fc034dd0b
+		summarizeBy: none
+		sourceColumn: JobRoleKey
+
+	column JobRole
+		dataType: string
+		lineageTag: c3a539e3-cc56-4cf9-a7a5-7a0abf81189f
+		summarizeBy: none
+		sourceColumn: JobRole
+
+	column JobLevel
+		dataType: int64
+		lineageTag: 685aba16-a896-4500-99b9-4b112c03a566
+		summarizeBy: sum
+		sourceColumn: JobLevel
+
+	partition Partition_Dim_JobRole = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("E:\\Projects\\Imarticus\\Power_BI Project 1\\data\\Dim_JobRole.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"JobRoleKey", Int64.Type}, {"JobRole", type text}, {"JobLevel", Int64.Type}})
+				in
+				    ChangedTypes
+

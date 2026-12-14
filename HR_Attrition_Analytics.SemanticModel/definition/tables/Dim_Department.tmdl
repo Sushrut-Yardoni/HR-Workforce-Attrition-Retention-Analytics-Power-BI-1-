@@ -1,0 +1,25 @@
+table Dim_Department
+	lineageTag: 49caf14b-e4a0-4746-be2c-23f695eebbeb
+
+	column DepartmentKey
+		dataType: int64
+		lineageTag: 92b10fd1-4795-4cca-8985-82a6e5cae107
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+	column Department
+		dataType: string
+		lineageTag: a6e14827-b7c1-4ad5-a3d1-944ffe0c6f26
+		summarizeBy: none
+		sourceColumn: Department
+
+	partition Partition_Dim_Department = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("E:\\Projects\\Imarticus\\Power_BI Project 1\\data\\Dim_Department.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"DepartmentKey", Int64.Type}, {"Department", type text}})
+				in
+				    ChangedTypes
+

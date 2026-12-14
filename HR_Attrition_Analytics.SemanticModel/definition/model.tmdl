@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Fact_EmployeeAttrition","Dim_Department","Dim_JobRole","Dim_Education"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_EmployeeAttrition
+ref table Dim_Department
+ref table Dim_JobRole
+ref table Dim_Education
+

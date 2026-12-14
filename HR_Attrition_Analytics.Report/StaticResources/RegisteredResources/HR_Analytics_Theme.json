@@ -1,0 +1,45 @@
+{
+  "name": "HR_People_Analytics_Executive",
+  "dataColors": [
+    "#3730A3",
+    "#E11D48",
+    "#0D9488",
+    "#D97706",
+    "#1D4ED8",
+    "#6366F1",
+    "#0284C7",
+    "#64748B"
+  ],
+  "background": "#F1F5F9",
+  "foreground": "#0F172A",
+  "tableAccent": "#1E1B4B",
+  "good": "#059669",
+  "neutral": "#D97706",
+  "bad": "#E11D48",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            },
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

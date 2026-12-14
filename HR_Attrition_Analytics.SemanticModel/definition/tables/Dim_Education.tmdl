@@ -1,0 +1,37 @@
+table Dim_Education
+	lineageTag: 9f11c948-71c2-4ac2-b842-87e1920da173
+
+	column EducationKey
+		dataType: int64
+		lineageTag: d7d221a6-5679-42ff-86b7-107696e7a76f
+		summarizeBy: none
+		sourceColumn: EducationKey
+
+	column Education
+		dataType: int64
+		lineageTag: 2b22a03b-fc4a-47d6-9fc3-1b13b98a6b45
+		summarizeBy: sum
+		sourceColumn: Education
+
+	column EducationLevelName
+		dataType: string
+		lineageTag: 50f0ca09-4262-41d8-a229-578295164077
+		summarizeBy: none
+		sourceColumn: EducationLevelName
+
+	column EducationField
+		dataType: string
+		lineageTag: 311c9c21-aff2-47a7-bfdc-e099afe8466e
+		summarizeBy: none
+		sourceColumn: EducationField
+
+	partition Partition_Dim_Education = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("E:\\Projects\\Imarticus\\Power_BI Project 1\\data\\Dim_Education.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"EducationKey", Int64.Type}, {"Education", Int64.Type}, {"EducationLevelName", type text}, {"EducationField", type text}})
+				in
+				    ChangedTypes
+

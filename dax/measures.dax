@@ -1,0 +1,125 @@
+// ============================================================================
+// Power BI DAX Measures Library — HR Workforce Attrition & Retention Analytics
+// Model: Star Schema (Fact_EmployeeAttrition + Dim_Department, Dim_JobRole, Dim_Education)
+// ============================================================================
+
+// --- 1. CORE HEADCOUNT & ATTRITION KPIs ---
+
+Total Employees =
+COUNTROWS(Fact_EmployeeAttrition)
+
+Attrited Employees =
+CALCULATE(
+    COUNTROWS(Fact_EmployeeAttrition),
+    Fact_EmployeeAttrition[AttritionFlag] = 1
+)
+
+Active Employees =
+CALCULATE(
+    COUNTROWS(Fact_EmployeeAttrition),
+    Fact_EmployeeAttrition[AttritionFlag] = 0
+)
+
+Attrition Rate % =
+DIVIDE([Attrited Employees], [Total Employees], 0)
+
+Retention Rate % =
+1 - [Attrition Rate %]
+
+
+// --- 2. COMPENSATION & FINANCIAL IMPACT MEASURES ---
+
+Avg Monthly Income =
+AVERAGE(Fact_EmployeeAttrition[MonthlyIncome])
+
+Total Annual Payroll =
+SUMX(Fact_EmployeeAttrition, Fact_EmployeeAttrition[MonthlyIncome] * 12)
+
+Attrited Annual Payroll Lost =
+CALCULATE(
+    [Total Annual Payroll],
+    Fact_EmployeeAttrition[AttritionFlag] = 1
+)
+
+// Industry benchmark replacement cost ~1.5x annual salary for attrited staff
+Estimated Replacement Cost =
+SUMX(
+    FILTER(Fact_EmployeeAttrition, Fact_EmployeeAttrition[AttritionFlag] = 1),
+    Fact_EmployeeAttrition[MonthlyIncome] * 12 * 1.5
+)
+
+Avg Salary Hike % =
+AVERAGE(Fact_EmployeeAttrition[PercentSalaryHike]) / 100
+
+
+// --- 3. OVERTIME, TENURE & ENGAGEMENT ---
+
+OverTime Attrition Rate % =
+CALCULATE(
+    [Attrition Rate %],
+    Fact_EmployeeAttrition[OverTime] = "Yes"
+)
+
+No OverTime Attrition Rate % =
+CALCULATE(
+    [Attrition Rate %],
+    Fact_EmployeeAttrition[OverTime] = "No"
+)
+
+OverTime Risk Multiplier =
+DIVIDE([OverTime Attrition Rate %], [No OverTime Attrition Rate %], 0)
+
+Avg Tenure (Years) =
+AVERAGE(Fact_EmployeeAttrition[YearsAtCompany])
+
+Avg Job Satisfaction =
+AVERAGE(Fact_EmployeeAttrition[JobSatisfaction])
+
+Avg WorkLife Balance =
+AVERAGE(Fact_EmployeeAttrition[WorkLifeBalance])
+
+
+// --- 4. COMPARATIVE & RANKING MEASURES (ALL / RANKX / SELECTEDVALUE) ---
+
+Company Overall Attrition Rate % =
+CALCULATE(
+    [Attrition Rate %],
+    ALL(Fact_EmployeeAttrition)
+)
+
+Attrition Variance vs Company =
+[Attrition Rate %] - [Company Overall Attrition Rate %]
+
+JobRole Attrition Rank =
+RANKX(
+    ALL(Dim_JobRole[JobRole]),
+    [Attrition Rate %],
+    ,
+    DESC,
+    DENSE
+)
+
+High Risk Employee Count =
+CALCULATE(
+    COUNTROWS(Fact_EmployeeAttrition),
+    Fact_EmployeeAttrition[AttritionFlag] = 0,
+    Fact_EmployeeAttrition[OverTime] = "Yes",
+    Fact_EmployeeAttrition[YearsAtCompany] <= 2,
+    Fact_EmployeeAttrition[JobSatisfaction] <= 2
+)
+
+
+// --- 5. DYNAMIC UI TITLES & CONDITIONAL FORMATTING ---
+
+Dynamic Header Title =
+VAR SelectedDept = SELECTEDVALUE(Dim_Department[Department], "All Departments")
+RETURN
+"Workforce Attrition Deep Dive — " & SelectedDept
+
+Attrition Status Color =
+SWITCH(
+    TRUE(),
+    [Attrition Rate %] >= 0.25, "#DC2626",   // Red: Critical
+    [Attrition Rate %] >= 0.16, "#D97706",   // Amber: Elevated
+    "#16A34A"                                // Green: Healthy
+)

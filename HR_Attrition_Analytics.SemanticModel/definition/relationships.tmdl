@@ -1,0 +1,12 @@
+relationship Rel_Fact_Dept
+	fromColumn: Fact_EmployeeAttrition.DepartmentKey
+	toColumn: Dim_Department.DepartmentKey
+
+relationship Rel_Fact_JobRole
+	fromColumn: Fact_EmployeeAttrition.JobRoleKey
+	toColumn: Dim_JobRole.JobRoleKey
+
+relationship Rel_Fact_Education
+	fromColumn: Fact_EmployeeAttrition.EducationKey
+	toColumn: Dim_Education.EducationKey
+
